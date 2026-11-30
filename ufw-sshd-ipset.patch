@@ -1,0 +1,26 @@
+--- etc/ufw/before.init
++++ etc/ufw/before.init
+@@ -25,3 +25,5 @@
+     # typically required
++    ipset -exist create f2b-sshd4 hash:ip family inet maxelem 262144
++    ipset -exist create f2b-sshd6 hash:ip family inet6 maxelem 262144
+     ;;
+ stop)
+--- etc/ufw/before.rules
++++ etc/ufw/before.rules
+@@ -32,3 +32,6 @@
+ 
++# Reject SSH connections from the default Fail2ban sshd jail.
++-A ufw-before-input -p tcp --dport 22 -m set --match-set f2b-sshd4 src -j REJECT --reject-with tcp-reset
++
+ # ok icmp codes for INPUT
+ -A ufw-before-input -p icmp --icmp-type destination-unreachable -j ACCEPT
+--- etc/ufw/before6.rules
++++ etc/ufw/before6.rules
+@@ -41,3 +41,6 @@
+ 
++# Reject SSH connections from the default Fail2ban sshd jail.
++-A ufw6-before-input -p tcp --dport 22 -m set --match-set f2b-sshd6 src -j REJECT --reject-with tcp-reset
++
+ # ok icmp codes for INPUT (rfc4890, 4.4.1 and 4.4.2)
+ -A ufw6-before-input -p icmpv6 --icmpv6-type destination-unreachable -j ACCEPT
