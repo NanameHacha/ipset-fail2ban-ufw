@@ -18,7 +18,11 @@ ufw reload
 fail2ban-client -t &&
 fail2ban-client reload --restart sshd
 ```
-
+## Check List
+```bash
+ipset list f2b-sshd4
+ipset list f2b-sshd6
+```
 
 ## The Number of IP Limitation
 
