@@ -39,3 +39,15 @@ The default storage limit for the number of IP addresses is 65536, which is usua
   ipset destroy f2b-sshd4-new
 )
 ```
+
+```bash
+(
+  set -o pipefail
+  ipset create f2b-sshd6-new hash:ip family inet6 maxelem 81920 &&
+  ipset save f2b-sshd6 |
+    sed -n 's/^add f2b-sshd6 /add f2b-sshd6-new /p' |
+    ipset restore &&
+  ipset swap f2b-sshd6 f2b-sshd6-new &&
+  ipset destroy f2b-sshd6-new
+)
+```
