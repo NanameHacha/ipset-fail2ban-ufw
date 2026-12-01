@@ -2,8 +2,8 @@
 +++ etc/ufw/before.init
 @@ -25,3 +25,5 @@
      # typically required
-+    ipset -exist create f2b-sshd4 hash:ip family inet maxelem 262144
-+    ipset -exist create f2b-sshd6 hash:ip family inet6 maxelem 262144
++    ipset -exist create f2b-sshd4 hash:ip family inet maxelem 65536
++    ipset -exist create f2b-sshd6 hash:ip family inet6 maxelem 65536
      ;;
  stop)
 --- etc/ufw/before.rules
